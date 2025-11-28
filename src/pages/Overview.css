@@ -1,0 +1,100 @@
+.overview-page {
+  width: 100%;
+  animation: fadeIn 0.5s ease;
+}
+
+.charts-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 800px;
+  position: relative;
+  width: 100%;
+  padding-bottom: 20px;
+}
+
+/* 确保所有图表容器都能正确显示 */
+.charts-container > * {
+  min-height: 200px;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 中心图表占据第一行（全宽） */
+.charts-container .chart-card.active {
+  width: 100%;
+  min-height: 600px;
+  height: calc(100vh - 250px);
+  max-height: 800px;
+  order: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 小图表在第二行，使用grid布局 */
+.charts-container .chart-card:not(.active) {
+  order: 1;
+}
+
+/* 小图表容器 - 默认4列布局（第一、二、四、五板块） */
+.charts-mini-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  width: 100%;
+}
+
+.charts-mini-container-3cols {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* 小图表样式 - 缩放以适应容器 */
+.charts-mini-container .chart-card {
+  min-height: 250px;
+  max-height: 280px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.charts-mini-container .chart-card .chart-content {
+  flex: 1;
+  min-height: 200px;
+  max-height: 240px;
+  overflow: hidden;
+}
+
+/* 第三板块专用：2列布局，增大尺寸 */
+.charts-mini-container-2cols {
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 20px !important;
+}
+
+.charts-mini-container-2cols .chart-card {
+  min-height: 350px !important;
+  max-height: 400px !important;
+}
+
+.charts-mini-container-2cols .chart-card .chart-content {
+  min-height: 300px !important;
+  max-height: 360px !important;
+}
+
+/* 响应式调整 */
+@media (max-width: 1400px) {
+  .charts-container {
+    height: calc(100vh - 180px);
+    min-height: 700px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .charts-container {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(5, 1fr);
+    height: auto;
+    min-height: auto;
+  }
+}
+

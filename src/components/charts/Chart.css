@@ -1,0 +1,195 @@
+/* 图表组件通用样式 */
+
+.chart-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px;
+}
+
+.chart-stats-panel {
+  display: flex;
+  gap: 20px;
+  padding: 10px;
+  flex-wrap: wrap;
+}
+
+.chart-stats-panel div {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px 14px;
+  border-radius: 8px;
+  min-width: 140px;
+}
+
+.chart-stats-panel span {
+  font-size: 12px;
+  color: #b0bec5;
+  margin-bottom: 4px;
+}
+
+.chart-stats-panel strong {
+  font-size: 18px;
+  color: #ffffff;
+}
+
+.layer-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.layer-list li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #37474f;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.layer-list li em {
+  font-style: normal;
+  color: #1e88e5;
+}
+
+.layer-list li strong {
+  color: #0d47a1;
+}
+
+.galaxy3d-wrapper {
+  position: relative;
+}
+
+.galaxy3d-canvas {
+  width: 100%;
+  border-radius: 12px;
+  background: radial-gradient(circle at top, rgba(21, 101, 192, 0.15), #030712);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.4);
+}
+
+.galaxy3d-controls {
+  position: absolute;
+  right: 24px;
+  top: 18px;
+  z-index: 5;
+  display: flex;
+  gap: 10px;
+}
+
+.galaxy3d-controls button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(135, 206, 250, 0.45);
+  background: rgba(3, 7, 18, 0.6);
+  color: #e3f2fd;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+
+.galaxy3d-controls button:hover {
+  background: rgba(33, 150, 243, 0.2);
+  border-color: rgba(33, 150, 243, 0.6);
+}
+
+.galaxy3d-tooltip {
+  position: fixed;
+  min-width: 200px;
+  background: rgba(8, 18, 32, 0.9);
+  border: 1px solid rgba(135, 206, 235, 0.4);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: #e3f2fd;
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+  z-index: 10;
+  display: none;
+}
+
+.chart-pill-switch {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.chart-pill-switch button {
+  border: none;
+  background: transparent;
+  color: #b0bec5;
+  padding: 6px 14px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chart-pill-switch button.active {
+  background: linear-gradient(135deg, rgba(67, 160, 238, 0.9), rgba(30, 136, 229, 0.8));
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.25);
+}
+
+.chart-slider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 200px;
+}
+
+.chart-slider input[type="range"] {
+  flex: 1;
+  accent-color: #64b5f6;
+}
+
+.chart-stats-panel button.metric-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.chart-stats-panel button.metric-card.active {
+  background: rgba(100, 181, 246, 0.2);
+  box-shadow: 0 6px 15px rgba(13, 71, 161, 0.25);
+}
+
+.sankey-controls {
+  justify-content: space-between;
+}
+
+.sankey-controls .control-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #cfd8dc;
+  font-size: 12px;
+}
+
+.pareto-dual {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+.pareto-visual {
+  flex: 1;
+  min-width: 0;
+  min-height: 380px;
+}
+

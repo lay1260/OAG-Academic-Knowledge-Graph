@@ -1,0 +1,112 @@
+.chart-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(135, 206, 250, 0.3);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.chart-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(30, 144, 255, 0.6) 50%, 
+    transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.chart-card:hover::before {
+  opacity: 1;
+}
+
+.chart-card:hover {
+  border-color: rgba(135, 206, 250, 0.5);
+  box-shadow: 0 8px 24px rgba(135, 206, 250, 0.2);
+  transform: translateY(-2px);
+}
+
+/* 中心位置 - 大图表 */
+.chart-card.active {
+  width: 100%;
+  z-index: 10;
+  border-color: rgba(30, 144, 255, 0.5);
+  box-shadow: 0 12px 40px rgba(30, 144, 255, 0.3);
+  opacity: 1;
+  min-height: 500px;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.chart-header {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(135, 206, 250, 0.2);
+}
+
+.chart-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: rgba(30, 144, 255, 0.9);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chart-header h3::before {
+  content: '';
+  width: 4px;
+  height: 18px;
+  background: linear-gradient(180deg, 
+    rgba(30, 144, 255, 0.8) 0%, 
+    rgba(135, 206, 250, 0.6) 100%);
+  border-radius: 2px;
+}
+
+.chart-card.active .chart-header h3 {
+  font-size: 24px;
+  color: rgba(30, 144, 255, 1);
+}
+
+.chart-content {
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chart-card.active .chart-content {
+  min-height: 500px;
+  height: calc(100% - 60px);
+}
+
+/* 小图表位置样式 */
+.chart-card:not(.active) {
+  position: relative;
+  min-height: 200px;
+  max-height: 300px;
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 小图表样式 - 在mini-container中自动排列 */
+.chart-card:not(.active) {
+  width: 100%;
+  z-index: 1;
+}
+
+

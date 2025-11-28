@@ -1,0 +1,200 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-blue: rgba(30, 144, 255, 1);
+  --light-blue: rgba(135, 206, 250, 1);
+  --pale-blue: rgba(176, 224, 230, 1);
+  --sky-blue: rgba(135, 206, 250, 0.3);
+  --dark-blue: rgba(25, 25, 112, 0.8);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(135, 206, 250, 0.2);
+  --text-primary: rgba(30, 30, 30, 0.9);
+  --text-secondary: rgba(70, 130, 180, 0.8);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.2);
+  --gradient-blue: linear-gradient(135deg, 
+    rgba(135, 206, 250, 0.2) 0%, 
+    rgba(176, 224, 230, 0.1) 100%);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
+    'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 
+    'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, 
+    rgba(230, 240, 255, 0.5) 0%, 
+    rgba(240, 248, 255, 0.8) 50%,
+    rgba(230, 240, 255, 0.5) 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* 全局动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* 玻璃态效果 */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* 科技感网格背景 */
+.tech-grid {
+  background-image: 
+    linear-gradient(rgba(135, 206, 250, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(135, 206, 250, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* 按钮样式 */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: var(--gradient-blue);
+  color: var(--text-secondary);
+  border: 1px solid var(--glass-border);
+}
+
+.btn:hover {
+  background: rgba(135, 206, 250, 0.3);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, 
+    rgba(30, 144, 255, 0.8) 0%, 
+    rgba(135, 206, 250, 0.6) 100%);
+  color: white;
+  border: 1px solid rgba(30, 144, 255, 0.5);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, 
+    rgba(30, 144, 255, 1) 0%, 
+    rgba(135, 206, 250, 0.8) 100%);
+  box-shadow: 0 4px 16px rgba(30, 144, 255, 0.4);
+}
+
+/* 卡片样式 */
+.card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(135, 206, 250, 0.4);
+}
+
+/* 标题样式 */
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin-bottom: 8px;
+  text-shadow: 0 2px 4px rgba(135, 206, 250, 0.3);
+}
+
+.page-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+/* 加载动画 */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: var(--text-secondary);
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(135, 206, 250, 0.2);
+  border-top-color: var(--primary-blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Leaflet Tooltip 样式 */
+.org-tooltip {
+  background: rgba(46, 134, 171, 0.95) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 6px !important;
+  color: white !important;
+  font-size: 11px !important;
+  padding: 6px 10px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  white-space: nowrap !important;
+}
+
+.org-tooltip::before {
+  border-top-color: rgba(46, 134, 171, 0.95) !important;
+}
+
